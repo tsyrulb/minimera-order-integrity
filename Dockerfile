@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94 AS ui
+FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9 AS ui
 WORKDIR /build/ui
 ENV NODE_OPTIONS=--max-old-space-size=1024
 COPY ui/package.json ui/package-lock.json ./
@@ -10,7 +10,7 @@ RUN --mount=type=secret,id=ag_studio_env,target=/build/ui/.env.local \
     if [ "$WITH_AG_STUDIO_LICENSE" = true ]; then test -s .env.local; else test ! -e .env.local; fi \
     && npm run build
 
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS app
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 COPY requirements.txt .
